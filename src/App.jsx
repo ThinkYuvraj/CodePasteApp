@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React from "react";
 import "./App.css";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import NavBar from "./components/NavBar";
@@ -11,37 +11,39 @@ function App() {
     {
       path: "/",
       element: (
-        <div>
+        <div className="min-h-screen bg-slate-950 flex flex-col font-sans antialiased text-slate-100">
           <NavBar />
-          <Home />
+          <main className="flex-1">
+            <Home />
+          </main>
         </div>
       ),
     },
     {
       path: "/pastes",
       element: (
-        <div>
+        <div className="min-h-screen bg-slate-950 flex flex-col font-sans antialiased text-slate-100">
           <NavBar />
-          <Paste />
+          <main className="flex-1">
+            <Paste />
+          </main>
         </div>
       ),
     },
     {
       path: "/paste/:id",
       element: (
-        <div>
+        <div className="min-h-screen bg-slate-950 flex flex-col font-sans antialiased text-slate-100">
           <NavBar />
-          <ViewPaste />
+          <main className="flex-1">
+            <ViewPaste />
+          </main>
         </div>
       ),
     },
   ]);
 
-  return (
-    <div className="flex h-screen bg-slate-400">
-      <RouterProvider router={router} />
-    </div>
-  );
+  return <RouterProvider router={router} />;
 }
 
 export default App;
